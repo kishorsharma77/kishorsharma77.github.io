@@ -3,32 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>लॉग् इन् - Sanskrit Roots</title>
+    <title>Log in - Sanskrit Roots</title>
     <style>
         /* Top Navigation Bar Style */
-.navbar {
-    background-color: #8b4513;
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    padding: 10px 0;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-    margin-bottom: 20px;
-}
-.navbar a {
-    color: white;
-    text-decoration: none;
-    padding: 10px 20px;
-    font-weight: bold;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    transition: 0.3s;
-    border-radius: 5px;
-}
-.navbar a:hover {
-    background-color: #a0522d;
-}
+        .navbar {
+            background-color: #8b4513;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            padding: 10px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+            align-items: center;
+        }
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+            border-radius: 5px;
+        }
+        .navbar a:hover {
+            background-color: #a0522d;
+        }
+        .lang-btn {
+            background: #d97706;
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-left: 10px;
+        }
         body { font-family: sans-serif; background-color: #f4f1ea; padding: 20px; text-align: center; }
         .login-box { background: white; padding: 30px; max-width: 350px; margin: 80px auto; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
         input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
@@ -37,25 +48,31 @@
     </style>
 </head>
 <body>
+<!-- Navbar with Language Switcher -->
 <nav class="navbar">
-    <a href="index.html">🏠 मुख्य पृष्ठ (Home)</a>
-    <a href="portal.html">🎓 छात्र पोर्टल (Portal)</a>
+    <a href="index.html" data-hi="🏠 मुख्य पृष्ठ (Home)" data-en="🏠 Home">🏠 मुख्य पृष्ठ (Home)</a>
+    <a href="portal.html" data-hi="🎓 छात्र पोर्टल (Portal)" data-en="🎓 Portal">🎓 छात्र पोर्टल (Portal)</a>
+    <button onclick="toggleLanguage()" id="langBtn" class="lang-btn">🌐 English</button>
 </nav>
+
     <div class="login-box">
-        <h2>छात्र लॉग् इन्</h2>
+        <h2 data-hi="छात्र लॉग् इन्" data-en="Student Login">छात्र लॉग् इन्</h2>
         <form id="loginForm">
-            <input type="number" name="Phone" placeholder="WhatsApp नंबर" required>
-            <input type="password" id="passInput" name="Password" placeholder="पासवर्ड" required>
+            <input type="number" name="Phone" placeholder="WhatsApp नंबर" data-hi="WhatsApp नंबर" data-en="WhatsApp Number" required>
+            <input type="password" id="passInput" name="Password" placeholder="पासवर्ड" data-hi="पासवर्ड" data-en="Password" required>
             <!-- Password Field के ठीक नीचे यह जोड़ें -->
-<div style="text-align: left; margin-top: -5px; margin-bottom: 15px; font-size: 0.85rem;">
-    <input type="checkbox" id="showPass" onclick="togglePassword()" style="width: auto; margin-right: 5px;">
-    <label for="showPass" style="cursor: pointer;">पासवर्ड दिखाएं / Show Password</label>
-</div>
+            <div style="text-align: left; margin-top: -5px; margin-bottom: 15px; font-size: 0.85rem;">
+                <input type="checkbox" id="showPass" onclick="togglePassword()" style="width: auto; margin-right: 5px;">
+                <label for="showPass" style="cursor: pointer;" data-hi="पासवर्ड दिखाएं" data-en="Show Password">पासवर्ड दिखाएं / Show Password</label>
+            </div>
             <input type="hidden" name="action" value="login">
-            <button type="submit" id="loginBtn">प्रवेश करें</button>
+            <button type="submit" id="loginBtn" data-hi="प्रवेश करें" data-en="Login / Enter">प्रवेश करें</button>
         </form>
         <p id="msg"></p>
-        <p style="margin-top:20px;">नया छात्र? <a href="register.html" style="color:#8b4513; font-weight:bold;">यहाँ रजिस्टर करें</a></p>
+        <p style="margin-top:20px; font-size:0.9rem;">
+            <span data-hi="नया छात्र?" data-en="New Student?">नया छात्र?</span> 
+            <a href="register.html" style="color:#8b4513; font-weight:bold;" data-hi="यहाँ रजिस्टर करें" data-en="Register Here">यहाँ रजिस्टर करें</a>
+        </p>
     </div>
 
   <script>
@@ -116,5 +133,9 @@
             });
         });
 </script>
+
+<!-- यूनिवर्सल लैंग्वेज इंजन -->
+<script src="lang.js"></script>
+
 </body>
 </html>
