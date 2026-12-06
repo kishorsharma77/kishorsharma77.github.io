@@ -14,6 +14,7 @@
     padding: 10px 0;
     box-shadow: 0 2px 5px rgba(0,0,0,0.2);
     margin-bottom: 20px;
+    align-items: center;
 }
 .navbar a {
     color: white;
@@ -28,6 +29,16 @@
 }
 .navbar a:hover {
     background-color: #a0522d;
+}
+.lang-btn {
+    background: #d97706;
+    color: white;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 10px;
 }
         .logout-btn { position: absolute; top: 20px; right: 20px; background-color: #ff4d4d; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; z-index: 100; }
         .logout-btn:hover { background-color: #cc0000; }
@@ -46,8 +57,9 @@
 </head>
 <body>
 <nav class="navbar">
-    <a href="index.html">🏠 मुख्य पृष्ठ (Home)</a>
-    <a href="portal.html">🎓 छात्र पोर्टल (Portal)</a>
+    <a href="index.html" data-hi="🏠 मुख्य पृष्ठ (Home)" data-en="🏠 Home">🏠 मुख्य पृष्ठ (Home)</a>
+    <a href="portal.html" data-hi="🎓 छात्र पोर्टल (Portal)" data-en="🎓 Portal">🎓 छात्र पोर्टल (Portal)</a>
+    <button onclick="toggleLanguage()" id="langBtn" class="lang-btn">🌐 English</button>
 </nav>
     <!-- सुरक्षा चेक -->
     <script>
@@ -56,18 +68,18 @@
         }
     </script>
 
-    <button class="logout-btn" onclick="logout()">Logout (बाहर निकलें)</button>
+    <button class="logout-btn" onclick="logout()" data-hi="Logout (बाहर निकलें)" data-en="Logout">Logout (बाहर निकलें)</button>
 
     <div class="header">
         <h1>Sanskrit Roots</h1>
         
         <!-- स्वागत संदेश -->
         <div id="userWelcome" style="background: #fff3d6; padding: 10px; border-radius: 8px; margin: 10px auto; max-width: 500px; color: #333;">
-            <h3 style="margin: 0; color: #8b4513;">स्वागतम्, <span id="userName">छात्र</span>!</h3>
-            <p style="margin: 5px 0 0 0; font-size: 0.9rem;">आपका कोर्स: <strong id="userCourse">...</strong></p>
+            <h3 style="margin: 0; color: #8b4513;"><span data-hi="स्वागतम्," data-en="Welcome,">स्वागतम्,</span> <span id="userName">छात्र</span>!</h3>
+            <p style="margin: 5px 0 0 0; font-size: 0.9rem;"><span data-hi="आपका कोर्स:" data-en="Your Course:">आपका कोर्स:</span> <strong id="userCourse">...</strong></p>
         </div>
 
-        <p>Online Learning & Teaching Management Portal</p>
+        <p data-hi="ऑनलाइन शिक्षण एवं प्रबंधन पोर्टल" data-en="Online Learning & Teaching Management Portal">Online Learning & Teaching Management Portal</p>
     </div>
 
     <div id="statusAlertBox"></div>
@@ -75,64 +87,64 @@
     <div class="grid-container">
         <!-- Module 1: हमेशा खुला रहेगा -->
         <div id="profile-card" class="card">
-            <h3>🎓 My Profile & Fees</h3>
-            <p>कोर्स चुनें और फीस भुगतान करें</p>
-            <a href="student-profile.html" class="btn">देखें</a>
+            <h3 data-hi="🎓 My Profile & Fees" data-en="🎓 My Profile & Fees">🎓 My Profile & Fees</h3>
+            <p data-hi="कोर्स चुनें और फीस भुगतान करें" data-en="Select course & pay fees">कोर्स चुनें और फीस भुगतान करें</p>
+            <a href="student-profile.html" class="btn" data-hi="देखें" data-en="View">देखें</a>
         </div>
-<div id="suktam-card" class="card lockable">
-    <h3>🐚 Shri Suktam</h3>
-    <p>श्री सूक्तम् - विशेष कक्षाएँ</p>
-    <a href="suktam-lessons.html" class="btn">शुरू करें</a>
-</div>
+        <div id="suktam-card" class="card lockable">
+            <h3 data-hi="🐚 Shri Suktam" data-en="🐚 Shri Suktam">🐚 Shri Suktam</h3>
+            <p data-hi="श्री सूक्तम् - विशेष कक्षाएँ" data-en="Shri Suktam - Special Classes">श्री सूक्तम् - विशेष कक्षाएँ</p>
+            <a href="suktam-lessons.html" class="btn" data-hi="शुरू करें" data-en="Start">शुरू करें</a>
+        </div>
         <!-- Module 2: Online Test -->
         <div id="test-card" class="card lockable">
-            <h3>📝 Online Test</h3>
-            <p>साप्ताहिक क्विज़ और संस्कृत टेस्ट</p>
-            <a href="test.html" class="btn">प्रारंभ करें</a>
+            <h3 data-hi="📝 Online Test" data-en="📝 Online Test">📝 Online Test</h3>
+            <p data-hi="साप्ताहिक क्विज़ और संस्कृत टेस्ट" data-en="Weekly quiz & Sanskrit test">साप्ताहिक क्विज़ और संस्कृत टेस्ट</p>
+            <a href="test.html" class="btn" data-hi="प्रारंभ करें" data-en="Start">प्रारंभ करें</a>
         </div>
-<!-- Module 3: Saptashati Path -->
+        <!-- Module 3: Saptashati Path -->
         <div id="Saptashati-card" class="card lockable">
-            <h3>📖 Shri Durga-Saptashati</h3>
-            <p>शुद्ध उच्चारण, अर्थ सहित पाठविधिः </p>
-            <a href="shloka.html" class="btn">शुरू करें</a>
+            <h3 data-hi="📖 Shri Durga-Saptashati" data-en="📖 Shri Durga-Saptashati">📖 Shri Durga-Saptashati</h3>
+            <p data-hi="शुद्ध उच्चारण, अर्थ सहित पाठविधिः" data-en="Accurate pronunciation with meaning">शुद्ध उच्चारण, अर्थ सहित पाठविधिः </p>
+            <a href="shloka.html" class="btn" data-hi="शुरू करें" data-en="Start">शुरू करें</a>
         </div>
         <!-- Module 3: Shloka Visualizer -->
         <div id="shloka-card" class="card lockable">
-            <h3>📖 Shloka Visualizer</h3>
-            <p>शुद्ध उच्चारण और श्लोक प्रदर्शन</p>
-            <a href="shloka.html" class="btn">शुरू करें</a>
+            <h3 data-hi="📖 Shloka Visualizer" data-en="📖 Shloka Visualizer">📖 Shloka Visualizer</h3>
+            <p data-hi="शुद्ध उच्चारण और श्लोक प्रदर्शन" data-en="Chanting & Shloka presentation">शुद्ध उच्चारण और श्लोक प्रदर्शन</p>
+            <a href="shloka.html" class="btn" data-hi="शुरू करें" data-en="Start">शुरू करें</a>
         </div>
 
         <!-- Module 4: Class Tracker -->
         <div id="tracker-card" class="card lockable">
-            <h3>⏰ Class Tracker</h3>
-            <p>कक्षा का समय और उपस्थिति</p>
-            <a href="#" class="btn">चेक करें</a>
+            <h3 data-hi="⏰ Class Tracker" data-en="⏰ Class Tracker">⏰ Class Tracker</h3>
+            <p data-hi="कक्षा का समय और उपस्थिति" data-en="Class schedule & attendance">कक्षा का समय और उपस्थिति</p>
+            <a href="#" class="btn" data-hi="चेक करें" data-en="Check">चेक करें</a>
         </div>
-        <!-- Module 5: Class Tracker -->
+        <!-- Module 5: School Text Books -->
         <div id="tracker-card" class="card lockable">
-            <h3>School Text Books</h3>
-            <p>School Text Books</p>
-            <a href="#" class="btn">चेक करें</a>
+            <h3 data-hi="School Text Books" data-en="School Text Books">School Text Books</h3>
+            <p data-hi="विद्यालय संस्कृत पाठ्यपुस्तकें" data-en="School Sanskrit text books">School Text Books</p>
+            <a href="#" class="btn" data-hi="चेक करें" data-en="Check">चेक करें</a>
         </div>
         <!-- Module 6: UGC NET Mock Test -->
         <div id="net-card" class="card lockable">
-            <h3>🏆 UGC NET Mock Test</h3>
-            <p>NET/JRF संस्कृत अभ्यास पोर्टल</p>
-            <a href="mock-test.html" class="btn">Mock Test</a>
+            <h3 data-hi="🏆 UGC NET Mock Test" data-en="🏆 UGC NET Mock Test">🏆 UGC NET Mock Test</h3>
+            <p data-hi="NET/JRF संस्कृत अभ्यास पोर्टल" data-en="NET/JRF Sanskrit Mock Test Portal">NET/JRF संस्कृत अभ्यास पोर्टल</p>
+            <a href="mock-test.html" class="btn" data-hi="Mock Test" data-en="Mock Test">Mock Test</a>
         </div>
         <!-- Module 7: Sanskrit Tution -->
         <div id="shloka-card" class="card lockable">
-            <h3>📖 Sanskrit Tution</h3>
-            <p>किसी भी कक्षा, किसी भी बोर्ड की संस्कृत कक्षाओं का अध्ययन</p>
-            <a href="shloka.html" class="btn">शुरू करें</a>
+            <h3 data-hi="📖 Sanskrit Tution" data-en="📖 Sanskrit Tuition">📖 Sanskrit Tution</h3>
+            <p data-hi="किसी भी कक्षा, किसी भी बोर्ड की संस्कृत कक्षाओं का अध्ययन" data-en="Sanskrit classes for all boards & grades">किसी भी कक्षा, किसी भी बोर्ड की संस्कृत कक्षाओं का अध्ययन</p>
+            <a href="shloka.html" class="btn" data-hi="शुरू करें" data-en="Start">शुरू करें</a>
         </div>
     </div>
 
     <!-- संपर्क सेक्शन -->
     <div style="margin-top: 40px; padding: 20px; border-top: 2px solid #e6dfd5; background: white; border-radius: 10px;">
-        <h3 style="color: #8b4513;">सहायता एवं संपर्क (Support & Contact)</h3>
-        <p>किसी भी तकनीकी समस्या या कोर्स संबंधी जानकारी के लिए संपर्क करें:</p>
+        <h3 style="color: #8b4513;" data-hi="सहायता एवं संपर्क (Support & Contact)" data-en="Support & Contact">सहायता एवं संपर्क (Support & Contact)</h3>
+        <p data-hi="किसी भी तकनीकी समस्या या कोर्स संबंधी जानकारी के लिए संपर्क करें:" data-en="For any technical issues or course inquiries, please contact:">किसी भी तकनीकी समस्या या कोर्स संबंधी जानकारी के लिए संपर्क करें:</p>
         <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 15px;">
             <a href="https://wa.me/919459541387?text=नमस्ते, मुझे सहायता चाहिए।" target="_blank" style="background: #25D366; color: white; padding: 12px 25px; text-decoration: none; border-radius: 30px; font-weight: bold;">💬 WhatsApp करें</a>
             <a href="mailto:edusanskrit8@gmail.com" style="background: #d44638; color: white; padding: 12px 25px; text-decoration: none; border-radius: 30px; font-weight: bold;">✉️ ईमेल भेजें</a>
@@ -225,5 +237,9 @@ if (status === "Active") {
         window.location.href = "login.html";
     }
 </script>
+
+<!-- यूनिवर्सल लैंग्वेज इंजन -->
+<script src="lang.js"></script>
+
 </body>
 </html>
